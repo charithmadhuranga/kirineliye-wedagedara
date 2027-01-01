@@ -1,398 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="en" id="html-root">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title class="lang" data-key="title">Kirineliye Wedagedara</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script defer src="assets/js/lang.js"></script>
-    <script defer src="assets/js/main.js"></script>
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
-  </head>
-  <body class="bg-beige font-sans text-gray-800">
-    <nav class="bg-white shadow-md fixed w-full top-0 left-0 z-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16 items-center">
-          <div class="flex-shrink-0 flex items-center">
-            <a href="index.html" class="text-xl font-bold text-green-700">Kirineliye</a>
-          </div>
-
-          <div class="md:hidden relative w-6 h-6 overflow-visible">
-            <button id="mobile-menu-button" class="relative w-6 h-6 flex flex-col justify-between items-center focus:outline-none" aria-label="Toggle menu" style="overflow: visible;">
-              <span class="block absolute w-6 h-0.5 bg-current rounded-sm top-1 left-0"></span>
-              <span class="block absolute w-6 h-0.5 bg-current rounded-sm top-1/2 left-0 transform -translate-y-1/2"></span>
-              <span class="block absolute w-6 h-0.5 bg-current rounded-sm bottom-1 left-0"></span>
-            </button>
-          </div>
-
-          <div class="hidden md:flex flex-1 justify-center items-center space-x-8">
-            <a href="index.html" class="text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_home">Home</a>
-            <a href="services.html" class="text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_services">Services</a>
-            <a href="about.html" class="text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_about">About</a>
-            <a href="contact.html" class="text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_contact">Contact Us</a>
-          </div>
-
-          <div class="hidden md:flex space-x-2">
-            <button id="lang-en" class="px-3 py-1 border rounded text-sm">EN</button>
-            <button id="lang-si" class="px-3 py-1 border rounded text-sm">සිං</button>
-          </div>
-        </div>
-
-        <div id="mobile-menu" class="md:hidden hidden mt-2 overflow-hidden">
-          <div class="flex flex-col items-start space-y-2 py-2">
-            <a href="index.html" class="block text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_home">Home</a>
-            <a href="services.html" class="block text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_services">Services</a>
-            <a href="about.html" class="block text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_about">About</a>
-            <a href="contact.html" class="block text-gray-700 hover:text-green-700 font-medium lang" data-key="nav_contact">Contact Us</a>
-            <div class="flex space-x-2 pt-2">
-              <button id="lang-en-mobile" class="px-3 py-1 border rounded text-sm">EN</button>
-              <button id="lang-si-mobile" class="px-3 py-1 border rounded text-sm">සිං</button>
-            </div>
-          </div>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title class="lang" data-key="title">Kirineliye Wedagedara</title>
+  <meta name="description" content="Traditional and indigenous Ayurveda at the Kirineliya medical clinic in Pasyala, Sri Lanka.">
+  <meta name="theme-color" content="#04331d">
+  <link rel="icon" type="image/png" href="assets/images/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Lora:wght@500..700&family=Noto+Sans+Sinhala:wght@400..700&family=Noto+Serif+Sinhala:wght@500..700&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/lang.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo-mark.png" alt="" width="202" height="202">
+        <span class="lang" data-key="title">Kirineliye Wedagedara</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page" class="lang" data-key="nav_home">Home</a>
+        <a href="services.html" class="lang" data-key="nav_services">Services</a>
+        <a href="about.html" class="lang" data-key="nav_about">About</a>
+        <a href="contact.html" class="lang" data-key="nav_contact">Contact Us</a>
+      </nav>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" id="lang-en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" id="lang-si" lang="si" aria-label="සිංහල" aria-pressed="false">සිං</button>
       </div>
-    </nav>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-    <script>
-      const btn = document.getElementById('mobile-menu-button');
-      const menu = document.getElementById('mobile-menu');
-      const bars = btn.querySelectorAll('span');
-      let menuOpen = false;
-
-      btn.addEventListener('click', () => {
-        if (!menuOpen) {
-          // Animate hamburger to X
-          gsap.to(bars[0], { rotation: 45, top: 8, transformOrigin: "50% 50%", duration: 0.15 });
-          gsap.to(bars[1], { opacity: 0, duration: 0.1 });
-          gsap.to(bars[2], { rotation: -45, top: 8, transformOrigin: "50% 50%", duration: 0.15 });
-
-          // Show menu quickly
-          menu.classList.remove('hidden');
-          gsap.fromTo(menu, { height: 0, opacity: 0 }, { height: "auto", opacity: 1, duration: 0.15, ease: "power1.out" });
-
-        } else {
-          // Animate X back to hamburger
-          gsap.to(bars[0], { rotation: 0, top: "0.25rem", duration: 0.15 });
-          gsap.to(bars[1], { opacity: 1, duration: 0.1 });
-          gsap.to(bars[2], { rotation: 0, top: "1.25rem", duration: 0.15 });
-
-          // Hide menu quickly
-          gsap.to(menu, {
-            height: 0,
-            opacity: 0,
-            duration: 0.15,
-            ease: "power1.in",
-            onComplete: () => menu.classList.add('hidden')
-          });
-        }
-        menuOpen = !menuOpen;
-      });
-
-      // Language sync for mobile
-      document.getElementById('lang-en-mobile')?.addEventListener('click', () => {
-        document.documentElement.setAttribute('lang', 'en');
-        setLanguage('en');
-      });
-      document.getElementById('lang-si-mobile')?.addEventListener('click', () => {
-        document.documentElement.setAttribute('lang', 'si');
-        setLanguage('si');
-      });
-
-    function openModal(card) {
-      // Prevent modal on small screens (e.g., mobile devices)
-      if (window.innerWidth < 768) return;
-
-      const modal = document.getElementById("imageModal");
-      const modalImg = document.getElementById("modalImage");
-      const imgSrc = card.querySelector("img").src;
-
-      modalImg.src = imgSrc;
-      modalImg.classList.remove("animate-liquid-open"); // reset animation
-      void modalImg.offsetWidth; // force reflow
-      modalImg.classList.add("animate-liquid-open"); // re-add animation
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-
-      function closeModal() {
-        const modal = document.getElementById("imageModal");
-        modal.classList.remove("flex");
-        modal.classList.add("hidden");
-      }
-
-      // Optional: Close on backdrop click
-      document.getElementById("imageModal").addEventListener("click", (e) => {
-        if (e.target.id === "imageModal") closeModal();
-      });
-    </script>
-
-
-    <div class="h-16"></div>
-    <section class="relative w-full h-screen overflow-hidden">
-      <div id="hero-slideshow" class="absolute inset-0">
-        <div class="slide absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1492552085122-36706c238263?q=80&w=1497&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
-        <div class="slide absolute inset-0 bg-cover bg-center opacity-0" style="background-image: url('https://images.unsplash.com/photo-1514733670139-4d87a1941d55?q=80&w=1478&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
-        <div class="slide absolute inset-0 bg-cover bg-center opacity-0" style="background-image: url('https://images.unsplash.com/photo-1726146198306-afe0a44b0073?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');"></div>
-      </div>
-      <div class="absolute inset-0 flex flex-col justify-center items-center bg-black bg-opacity-40 text-white text-center px-4">
-        <h1 class="text-4xl md:text-6xl font-bold mb-4 lang" data-key="title">Kirineliye Wedagedara</h1>
-        <p class="text-xl md:text-2xl lang" data-key="tagline">Health is the ultimate wealth</p>
-      </div>
-    </section>
-
-    <section class="py-16 px-6 md:px-20 bg-white">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl font-semibold mb-6 lang" data-key="intro_title">Welcome to the House of Healing</h2>
-        <p class="text-lg lang" data-key="intro_text">
-          Kirineliye Wedagedara is a traditional Ayurvedic medical center with a history dating back to 149 BCE. We offer holistic treatments and healing rituals rooted in Sri Lankan heritage, led by Dr. Ariyaratne Waduge, an expert in Panchakarma, mental health, and herbal remedies.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-12 bg-green-100 text-center">
-      <h3 class="text-2xl font-medium mb-4 lang" data-key="cta_title">Explore Our Treatments</h3>
-      <a href="services.html" class="bg-green-700 text-white px-6 py-3 rounded hover:bg-green-800 transition lang" data-key="cta_button">View Services</a>
-    </section>
-
-<section class="py-20 px-6 md:px-20 bg-gradient-to-br from-white via-green-50 to-white">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="text-4xl font-bold mb-8 text-center text-green-800 lang" data-key="specialty_title" data-aos="fade-down">The Unique Specialty of Pasyala Kirineliya Medical Clinic</h2>
-    <p class="text-lg mb-14 text-center text-gray-600 lang leading-relaxed max-w-3xl mx-auto" data-key="specialty_intro" data-aos="fade-up">Our clinic stands out through its deep-rooted traditions and commitment to authentic Ayurvedic practices. We combine ancient wisdom with personalized care to ensure the highest standards of healing.</p>
-
-    <div class="grid gap-8 sm:grid-cols-1 md:grid-cols-2" data-aos="fade-up" data-aos-delay="200">
-
-      <div class="bg-white flex flex-col h-full p-6 rounded-2xl shadow-md border border-green-100 hover:shadow-lg transition duration-300">
-        <img src="assets/images/herbal-1.jpeg" alt="Traditional ritual oils and Ayurvedic preparation" class="rounded-xl mb-4 w-full h-48 object-cover" />
-        <div class="flex items-start gap-4">
-          <div class="text-3xl">🌿</div>
-          <div>
-            <h3 class="text-xl font-semibold text-green-700 mb-2 lang" data-key="specialty_oils_heading">Unique Traditional Oils and Medicines</h3>
-            <p class="text-gray-700 text-base leading-relaxed lang" data-key="specialty_oils_text">We utilize specially prepared traditional Ayurvedic oils and medicines, formulated using ancient recipes passed down through generations. These unique preparations enhance the effectiveness of our treatments and provide profound healing benefits.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white flex flex-col h-full p-6 rounded-2xl shadow-md border border-green-100 hover:shadow-lg transition duration-300">
-        <img src="https://images.unsplash.com/photo-1543333995-a78aea2eee50?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Personalized Patient Care" class="rounded-xl mb-4 w-full h-48 object-cover" />
-        <div class="flex items-start gap-4">
-          <div class="text-3xl">🤝</div>
-          <div>
-            <h3 class="text-xl font-semibold text-green-700 mb-2 lang" data-key="specialty_patient_care_heading">Personalized Patient Care</h3>
-            <p class="text-gray-700 text-base leading-relaxed lang" data-key="specialty_patient_care_text">Every patient receives individual attention and a customized treatment plan. Our dedicated team ensures a comfortable and supportive environment, fostering trust and promoting faster recovery.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white flex flex-col h-full p-6 rounded-2xl shadow-md border border-green-100 hover:shadow-lg transition duration-300">
-        <img src="assets/images/tovil-9.jpeg" alt="Ancient Healing Wisdom" class="rounded-xl mb-4 w-full h-48 object-cover" />
-        <div class="flex items-start gap-4">
-          <div class="text-3xl">📜</div>
-          <div>
-            <h3 class="text-xl font-semibold text-green-700 mb-2 lang" data-key="specialty_ancient_wisdom_heading">Ancient Healing Wisdom</h3>
-            <p class="text-gray-700 text-base leading-relaxed lang" data-key="specialty_ancient_wisdom_text">Our treatments are based on centuries-old Ayurvedic texts and practices, ensuring a profound and authentic healing experience. We honor the heritage of traditional Sri Lankan medicine.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white flex flex-col h-full p-6 rounded-2xl shadow-md border border-green-100 hover:shadow-lg transition duration-300">
-        <img src="assets/images/herbal-3.jpeg" alt="In-House Medicine Preparation" class="rounded-xl mb-4 w-full h-48 object-cover" />
-        <div class="flex items-start gap-4">
-          <div class="text-3xl">🧪</div>
-          <div>
-            <h3 class="text-xl font-semibold text-green-700 mb-2 lang" data-key="specialty_medicine_prep_heading">In-House Medicine Preparation</h3>
-            <p class="text-gray-700 text-base leading-relaxed lang" data-key="specialty_medicine_prep_text">Many of our herbal medicines are prepared fresh within our clinic, allowing us to maintain strict quality control and ensure the potency and purity of every dose.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white flex flex-col h-full p-6 rounded-2xl shadow-md border border-green-100 hover:shadow-lg transition duration-300">
-        <img src="assets/images/services/astro.jpg" alt="Precise Diagnosis and Treatment" class="rounded-xl mb-4 w-full h-48 object-cover" />
-        <div class="flex items-start gap-4">
-          <div class="text-3xl">🩺</div>
-          <div>
-            <h3 class="text-xl font-semibold text-green-700 mb-2 lang" data-key="specialty_diagnosis_heading">Precise Diagnosis and Treatment</h3>
-            <p class="text-gray-700 text-base leading-relaxed lang" data-key="specialty_diagnosis_text">Our experienced physicians conduct thorough diagnoses, meticulously identifying the root cause of ailments to provide targeted and effective treatments that lead to lasting results.</p>
-          </div>
-        </div>
-      </div>
-
+      <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i><i></i></button>
     </div>
-  </div>
-</section>
+  </header>
 
-
-
-    <section id="gallery" class="py-20 bg-white">
-      <div class="max-w-6xl mx-auto px-6 text-center mb-10">
-        <h2 class="text-5xl font-extrabold lang" data-key="gallery_title">Our Memories</h2>
-        <p class="text-lg mt-3 text-gray-600 lang" data-key="gallery_subtext">Our journey through the lens</p>
-      </div>
-
-      <div class="swiper max-w-6xl mx-auto px-4">
-        <div class="swiper-wrapper">
-
-          <div class="swiper-slide group cursor-pointer px-2" onclick="openModal(this)">
-            <div class="overflow-hidden rounded-xl shadow-md">
-              <img src="https://images.unsplash.com/photo-1743448748313-80eb7f9eb2b7?q=80&w=1506"
-                   alt="Traditional Healing"
-                   class="w-full h-72 sm:h-80 md:h-96 object-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-105" />
-            </div>
-            <p class="text-center mt-2 font-medium">Traditional Healing</p>
+  <main id="main">
+    <section class="hero on-dark">
+      <div class="wrap">
+        <div>
+          <h1 class="lang" data-key="title">Kirineliye Wedagedara</h1>
+          <p class="lang" data-key="tagline">Health is the ultimate wealth</p>
+          <div class="hero__actions">
+            <a href="services.html" class="lang btn btn--sun" data-key="cta_button">View Services</a>
+            <a href="contact.html" class="lang btn btn--ghost" data-key="nav_contact">Contact Us</a>
           </div>
-
-          <div class="swiper-slide group cursor-pointer px-2" onclick="openModal(this)">
-            <div class="overflow-hidden rounded-xl shadow-md">
-              <img src="https://images.unsplash.com/photo-1749581434794-d5de133303d9?q=80&w=1470"
-                   alt="Spiritual Ritual"
-                   class="w-full h-72 sm:h-80 md:h-96 object-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-105" />
-            </div>
-            <p class="text-center mt-2 font-medium">Spiritual Ritual</p>
+        </div>
+        <div class="hero__art">
+          <svg class="hero__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="100"/></svg>
+          <div class="hero__leaf">
+            <div class="slide is-active"><img src="assets/images/web/consultation.webp" alt="Ayurvedic consultation at the clinic" width="1600" height="1066" fetchpriority="high"></div>
+            <div class="slide"><img src="assets/images/web/manuscript.webp" alt="Ola-leaf manuscript of traditional medicine" width="1400" height="1156" loading="lazy"></div>
+            <div class="slide"><img src="https://images.unsplash.com/photo-1492552085122-36706c238263?q=80&w=1200&auto=format&fit=crop" alt="" loading="lazy"></div>
           </div>
-
-          <div class="swiper-slide group cursor-pointer px-2" onclick="openModal(this)">
-            <div class="overflow-hidden rounded-xl shadow-md">
-              <img src="https://images.unsplash.com/photo-1749936336802-29c1d8fd40a4?q=80&w=1632"
-                   alt="Ayurvedic Care"
-                   class="w-full h-72 sm:h-80 md:h-96 object-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-105" />
-            </div>
-            <p class="text-center mt-2 font-medium">Ayurvedic Care</p>
-          </div>
-
-                <div class="swiper-slide group cursor-pointer px-2" onclick="openModal(this)">
-            <div class="overflow-hidden rounded-xl shadow-md">
-              <img src="https://images.unsplash.com/photo-1749936336802-29c1d8fd40a4?q=80&w=1632"
-                   alt="Ayurvedic Care"
-                   class="w-full h-72 sm:h-80 md:h-96 object-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-105" />
-            </div>
-            <p class="text-center mt-2 font-medium">Ayurvedic Care</p>
-          </div>
-
-                <div class="swiper-slide group cursor-pointer px-2" onclick="openModal(this)">
-            <div class="overflow-hidden rounded-xl shadow-md">
-              <img src="https://images.unsplash.com/photo-1749936336802-29c1d8fd40a4?q=80&w=1632"
-                   alt="Ayurvedic Care"
-                   class="w-full h-72 sm:h-80 md:h-96 object-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-105" />
-            </div>
-            <p class="text-center mt-2 font-medium">Ayurvedic Care</p>
-          </div>
-
-          </div>
-
-        <div class="swiper-button-next text-gray-700 hover:text-green-700"></div>
-        <div class="swiper-button-prev text-gray-700 hover:text-green-700"></div>
-
-        <div class="swiper-pagination mt-4"></div>
+          <button type="button" class="hero__pause" aria-label="Pause slideshow" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        </div>
       </div>
     </section>
 
-
-    <div id="imageModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center">
-      <div class="relative max-w-5xl w-full mx-auto p-4">
-        <button onclick="closeModal()" class="absolute top-4 right-4 text-white text-3xl font-bold z-50">&times;</button>
-        <img id="modalImage" src="" alt="Expanded"
-             class="w-full max-h-[90vh] object-contain rounded-xl animate-liquid-open" />
+    <section class="section">
+      <div class="wrap intro">
+        <h2 class="lang" data-key="intro_title">Welcome to the Pasyala Kirineliya Medical Center website.</h2>
+        <p class="lang" data-key="intro_text">Dedicated to the control and cure of diseases through traditional and indigenous Ayurveda, it is a form of medicine practiced through the traditional knowledge and folk wisdom passed down through the generations of the Vedarala of the Kirineliya village, bestowed by King Dutugemunu in 149 BC. Since 1995, the traditional medicine of Kirineliya in Matara has been practicing traditional medicine, including boils, ulcers, burns, fractures, astrology, peacemaking, and the traditional medicine of the Devamulla Wijesekara Veda lineage of Bulathsinhala, and has practiced herbal medicine, medicine, convulsions, convulsions, and kaduttu, as well as peacemaking. Ariyaratne Vaduge, who has practiced a diploma in psychology from the University of Peradeniya, a certificate course in astrology from the University of Kelaniya, and a diploma in panchakarma from the Cochin University of Pune, India, and has cured or controlled the diseases of more than 30,000 patients, runs the Vedagedara Pasyala in Kirineliya.</p>
       </div>
-    </div>
+    </section>
 
+    <section class="section section--mist">
+      <div class="wrap">
+        <h2 class="lang" data-key="specialty_title">The Unique Specialty of Pasyala Kirineliya Medical Clinic</h2>
+        <p class="lang lead" data-key="specialty_intro">At the heart of our practice lies the rich heritage and profound knowledge passed down through generations of the Kirineliya Veda lineage.</p>
+        <div class="feature">
+          <img src="assets/images/web/ritual-oils.webp" alt="Traditional ritual oils and Ayurvedic preparation" width="675" height="1200" class="unfurl" loading="lazy">
+          <div>
+            <h3 class="lang" data-key="specialty_oils_heading">Exclusive Traditional Oils:</h3>
+            <p class="lang" data-key="specialty_oils_text">Our clinic boasts a unique collection of powerful medicinal oils, meticulously prepared according to the specific scientific principles and ancient rituals inherent to the Kirineliya lineage. These include:<br>Kirineliya Kadumbidum Oil, Kirineliya Gasu Oil, Kirineliya Sandi Oil, Kirineliya Kalu Kumara Oil, Maha Divyanganadi Oil, Maha Sanni Raja Oil, Kuddus Oil, Maha Vishnu Raja Oil, Maha Buddha Raja Oil, Maha Devara Raja Oil, Maha Irudepanaya Oil, Maha Rajatarangani Oil.<br>Among our most treasured remedies is a special oil that is about 100 years old, a testament to our enduring legacy and profound traditional wisdom.</p>
+          </div>
+        </div>
+        <div class="points">
+          <div>
+            <img src="https://images.unsplash.com/photo-1543333995-a78aea2eee50?q=80&w=1200&auto=format&fit=crop" alt="Personalized Patient Care" class="unfurl" loading="lazy">
+            <h3 class="lang" data-key="specialty_patient_care_heading">Personalized Patient Care:</h3>
+            <p class="lang" data-key="specialty_patient_care_text">We believe in a holistic and individualized approach. From the initial diagnosis to the treatment plan and the preparation of your specific medication, every step is handled personally by our resident doctor. This ensures continuity of care and medicines specifically formulated for your unique needs.</p>
+          </div>
+          <div>
+            <img src="assets/images/web/gokkola.webp" alt="Ancient Healing Wisdom" width="744" height="1000" class="unfurl" loading="lazy">
+            <h3 class="lang" data-key="specialty_ancient_wisdom_heading">Ancient Wisdom for Modern Ailments:</h3>
+            <p class="lang" data-key="specialty_ancient_wisdom_text">Our practice extends beyond physical remedies. We possess exceptional knowledge and understanding of traditional astrology, demonology, Yantra mantras, and Shanti rituals. This comprehensive understanding allows us to address the root causes of illnesses, integrating spiritual and energetic healing with physical treatments.</p>
+          </div>
+          <div>
+            <img src="assets/images/web/medicine-shelf.webp" alt="In-House Medicine Preparation" width="1280" height="720" class="unfurl" loading="lazy">
+            <h3 class="lang" data-key="specialty_medicine_prep_heading">Authentic &amp; Ritualistic Medicine Preparation:</h3>
+            <p class="lang" data-key="specialty_medicine_prep_text">All our medicines are prepared with utmost dedication and adherence to traditional methods and proper rituals. We use traditional medicinal recipes without any alterations, ensuring the efficacy and purity of our ancient remedies. Furthermore, medicines are prepared with the blessings and chanting of Pirith by venerable Buddhist monks, infusing them with spiritual potency.</p>
+          </div>
+          <div>
+            <img src="assets/images/web/service-astro.webp" alt="Precise Diagnosis and Treatment" width="709" height="709" class="unfurl" loading="lazy">
+            <h3 class="lang" data-key="specialty_diagnosis_heading">Precise Diagnostic Methods:</h3>
+            <p class="lang" data-key="specialty_diagnosis_text">Our diagnostic process is thorough and traditional, incorporating current astrological charts (Thathkala Kendraya), visual examination (Dasaruwa), and the analysis of omens (Dutha Lakshana) to accurately identify your condition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <footer class="bg-gray-800 text-white text-center py-6">
+    <section>
+      <div class="wrap">
+        <div class="bundle">
+          <div class="ola invite">
+            <h3 class="lang" data-key="cta_title">Explore Our Treatments</h3>
+            <a href="services.html" class="lang btn" data-key="cta_button">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="wrap" data-strip>
+        <div class="strip-head">
+          <div>
+            <h2 class="lang" data-key="gallery_title">Our Memories</h2>
+            <p class="lang" data-key="gallery_subtext">Our journey through the lens</p>
+          </div>
+          <div class="arrows"><button type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+        <ul class="strip gallery">
+          <li><button type="button"><img src="assets/images/web/herbs-drying.webp" alt="Medicinal herbs spread out to dry in the sun" width="1280" height="720" loading="lazy"></button></li>
+          <li><button type="button"><img src="assets/images/web/memory-2.webp" alt="Group photograph at a clinic event" width="1400" height="933" loading="lazy"></button></li>
+          <li><button type="button"><img src="assets/images/web/memory-3.webp" alt="Lamps lit on woven coconut-leaf altars for a ritual" width="830" height="750" loading="lazy"></button></li>
+          <li><button type="button"><img src="assets/images/web/memory-4.webp" alt="Blessing ceremony over herbal medicines" width="1280" height="720" loading="lazy"></button></li>
+          <li><button type="button"><img src="assets/images/web/memory-5.webp" alt="Guests and clergy seated at an outdoor event" width="1400" height="933" loading="lazy"></button></li>
+          <li><button type="button"><img src="assets/images/web/memory-6.webp" alt="Consultation with a patient at a desk" width="1400" height="933" loading="lazy"></button></li>
+          <li><button type="button"><img src="assets/images/web/memory-7.webp" alt="Audience at a formal ceremony" width="1280" height="960" loading="lazy"></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="social" class="section watch on-dark">
+      <div class="wrap yt">
+        <div>
+          <h2 class="lang" data-key="social_title">From Our Facebook and YouTube</h2>
+          <p class="lang lead" data-key="social_intro">Selected moments, updates, and healing journeys from Kirineliye Wedagedara</p>
+          <h3>Carpal Tunnel Syndrome and Osteoarthritis - Sri Lankan Traditional Treatment</h3>
+          <a class="btn btn--sun" href="https://www.youtube.com/@ariyarathnawaduge9058" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.5v-7l6 3.5z"/></svg><span class="lang" data-key="social_youtube_btn">Open our YouTube channel</span></a>
+        </div>
+        <div class="player" data-youtube="Ikbbt84Louo" data-list="UUEN3lz3qI5DXCi4DFqkk2gQ" data-title="Carpal Tunnel Syndrome and Osteoarthritis - Sri Lankan Traditional Treatment">
+          <button type="button" aria-label="Play video: Carpal Tunnel Syndrome and Osteoarthritis"><img src="assets/images/web/youtube-short.webp" alt="" width="478" height="850" loading="lazy"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--mist">
+      <div class="wrap" data-strip>
+        <div class="strip-head">
+          <h2 class="lang" data-key="social_videos_title">Videos from Facebook</h2>
+          <div class="arrows"><button type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+        <ul class="strip reels">
+          <li>
+            <div class="embed" data-fb="video" data-href="https://www.facebook.com/reel/1192191997103878/" data-title="Facebook video: පස්යාලේ කිරිනැළියේ වෙද ගෙදරින් ප්‍රතිකාර ගෙන සුව වූ මහත්මයෙකුගේ අදහස්"></div>
+            <p lang="si">පස්යාලේ කිරිනැළියේ වෙද ගෙදරින් ප්‍රතිකාර ගෙන සුව වූ මහත්මයෙකුගේ අදහස්</p>
+            <a href="https://www.facebook.com/reel/1192191997103878/" target="_blank" rel="noopener" class="lang" data-key="social_open_fb">Open on Facebook</a>
+          </li>
+          <li>
+            <div class="embed" data-fb="video" data-href="https://www.facebook.com/reel/2206942666888251/" data-title="Facebook video: how we make our traditional medicine"></div>
+            <p lang="en">how we make our traditional medicine</p>
+            <a href="https://www.facebook.com/reel/2206942666888251/" target="_blank" rel="noopener" class="lang" data-key="social_open_fb">Open on Facebook</a>
+          </li>
+          <li>
+            <div class="embed" data-fb="video" data-href="https://www.facebook.com/reel/1829132234826571/" data-title="Facebook video: දණහිස් සන්ධිය සදහා කළුකුමාර තෙල් ආලේප කිරීම"></div>
+            <p lang="si">දණහිස් සන්ධිය සදහා කළුකුමාර තෙල් ආලේප කිරීම</p>
+            <a href="https://www.facebook.com/reel/1829132234826571/" target="_blank" rel="noopener" class="lang" data-key="social_open_fb">Open on Facebook</a>
+          </li>
+          <li>
+            <div class="embed" data-fb="video" data-href="https://www.facebook.com/reel/1227671666254124/" data-title="Facebook video from Kirineliye Wedagedara"></div>
+            <a href="https://www.facebook.com/reel/1227671666254124/" target="_blank" rel="noopener" class="lang" data-key="social_open_fb">Open on Facebook</a>
+          </li>
+          <li>
+            <div class="embed" data-fb="video" data-href="https://www.facebook.com/reel/1098879159537784/" data-title="Facebook video from Kirineliye Wedagedara"></div>
+            <a href="https://www.facebook.com/reel/1098879159537784/" target="_blank" rel="noopener" class="lang" data-key="social_open_fb">Open on Facebook</a>
+          </li>
+          <li class="is-tall">
+            <div class="embed" data-fb="video" data-href="https://www.facebook.com/reel/1843874803440230/" data-title="Facebook video: Our Santhikarma in pasyala"></div>
+            <p lang="en">Our Santhikarma in pasyala</p>
+            <a href="https://www.facebook.com/reel/1843874803440230/" target="_blank" rel="noopener" class="lang" data-key="social_open_fb">Open on Facebook</a>
+          </li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <div class="strip-head posts__title">
+          <h2 class="lang" data-key="social_posts_title">Latest posts</h2>
+          <a class="btn btn--line" href="https://www.facebook.com/profile.php?id=61594946649521" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.4v3.2h2.8V22z"/></svg><span class="lang" data-key="social_facebook_btn">Visit our Facebook page</span></a>
+        </div>
+        <div class="posts">
+          <div class="embed" data-fb="page" data-href="https://www.facebook.com/profile.php?id=61594946649521" data-title="Kirineliye Wedagedara Facebook page timeline"></div>
+          <div class="embed" data-fb="post" data-ratio="1" data-extra="145" data-href="https://www.facebook.com/permalink.php?story_fbid=pfbid04eTJmcwrT3rjrmR88dbXXTKDnRgz1rBNJpAMckxL1kMnyvRdLTw5GAWGs3iVj2pGl&amp;id=61594946649521" data-title="Facebook post: our accomplishments over the years"></div>
+          <div class="embed" data-fb="post" data-ratio="1" data-extra="174" data-href="https://www.facebook.com/permalink.php?story_fbid=pfbid02URgSyd2x5nPYR9hTvzoEQmWFt8QMy34KxCdm7DMtsfVneG6FKnRGhkGdQU41ctUl&amp;id=61594946649521" data-title="Facebook post: treatments at the clinic"></div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox on-dark" aria-label="Photo viewer">
+      <img src="data:," alt="">
+      <button type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </dialog>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="index.html" aria-current="page" class="lang" data-key="nav_home">Home</a>
+        <a href="services.html" class="lang" data-key="nav_services">Services</a>
+        <a href="about.html" class="lang" data-key="nav_about">About</a>
+        <a href="contact.html" class="lang" data-key="nav_contact">Contact Us</a>
+      </nav>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=61594946649521" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.4v3.2h2.8V22z"/></svg></a>
+        <a href="https://www.youtube.com/@ariyarathnawaduge9058" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.5v-7l6 3.5z"/></svg></a>
+      </div>
       <p class="lang" data-key="footer">© 2025 Kirineliye Wedagedara. All rights reserved.</p>
-    </footer>
+    </div>
+  </footer>
 
-    <a href="https://wa.me/94715227684?text=Hi%20Aroka%2C%20I%20have%20a%20question%20about%20your%20collection"
-       class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-      <div class="whatsapp-tooltip">Chat with us</div>
-      <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-        <path fill="#25D366" d="M16 0C7.163 0 0 7.163 0 16c0 2.837.743 5.503 2.038 7.825L0 32l8.367-2.194A15.928 15.928 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0z"/>
-        <path fill="#FFF" d="M24.49 19.49c-.37-.184-2.18-1.08-2.52-1.205-.34-.12-.59-.184-.84.185-.247.37-.96 1.205-1.18 1.45-.217.246-.43.277-.8.093-.37-.184-1.56-.576-2.97-1.84-1.096-.98-1.84-2.19-2.05-2.56-.216-.37-.023-.57.162-.754.167-.167.37-.432.555-.648.186-.215.247-.37.37-.617.123-.246.062-.463-.03-.648-.093-.185-.84-2.037-1.15-2.79-.302-.727-.61-.63-.84-.64l-.718-.012c-.247 0-.648.093-.986.463-.34.37-1.297 1.267-1.297 3.087s1.33 3.58 1.515 3.827c.186.246 2.614 3.99 6.337 5.596.885.38 1.576.606 2.114.774.89.283 1.7.243 2.34.148.715-.106 2.18-.89 2.49-1.753.308-.864.308-1.603.216-1.753-.092-.154-.34-.246-.71-.432z"/>
-      </svg>
-    </a>
-
-    <style>
-    .whatsapp-float {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 9999;
-      background-color: #25D366;
-      border-radius: 50%;
-      width: 60px;
-      height: 60px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s ease;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .whatsapp-float:hover {
-      transform: scale(1.1);
-    }
-
-    .whatsapp-icon {
-      width: 32px;
-      height: 32px;
-    }
-
-    .whatsapp-tooltip {
-      position: absolute;
-      right: 70px;
-      background-color: #1f2937;
-      color: white;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .whatsapp-float:hover .whatsapp-tooltip {
-      opacity: 1;
-    }
-    </style>
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-    <script>
-      new Swiper('.swiper', {
-        loop: true,
-        spaceBetween: 20, // Fix spacing between slides
-        autoplay: {
-          delay: 3500,
-          disableOnInteraction: false,
-        },
-        speed: 800,
-        pagination: {
-          el: '.swiper-pagination',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-        },
-        breakpoints: {
-          320: { slidesPerView: 1 },
-          640: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
-        }
-      });
-    </script>
-        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script>AOS.init();</script>
-  </body>
+  <a href="https://wa.me/94715227684?text=Hi%2C%20I%20have%20a%20question%20about%20your%20treatments" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <span class="whatsapp-tooltip" aria-hidden="true">Chat with us</span>
+    <svg aria-hidden="true" class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#25D366" d="M16 0C7.163 0 0 7.163 0 16c0 2.837.743 5.503 2.038 7.825L0 32l8.367-2.194A15.928 15.928 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0z"/><path fill="#FFF" d="M24.49 19.49c-.37-.184-2.18-1.08-2.52-1.205-.34-.12-.59-.184-.84.185-.247.37-.96 1.205-1.18 1.45-.217.246-.43.277-.8.093-.37-.184-1.56-.576-2.97-1.84-1.096-.98-1.84-2.19-2.05-2.56-.216-.37-.023-.57.162-.754.167-.167.37-.432.555-.648.186-.215.247-.37.37-.617.123-.246.062-.463-.03-.648-.093-.185-.84-2.037-1.15-2.79-.302-.727-.61-.63-.84-.64l-.718-.012c-.247 0-.648.093-.986.463-.34.37-1.297 1.267-1.297 3.087s1.33 3.58 1.515 3.827c.186.246 2.614 3.99 6.337 5.596.885.38 1.576.606 2.114.774.89.283 1.7.243 2.34.148.715-.106 2.18-.89 2.49-1.753.308-.864.308-1.603.216-1.753-.092-.154-.34-.246-.71-.432z"/></svg>
+  </a>
+</body>
 </html>

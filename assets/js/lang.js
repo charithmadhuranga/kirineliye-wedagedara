@@ -100,22 +100,22 @@ Pasyala,
     },
     clinic_hours: {
         en: [
-            ["Monday", "09:00 – 21:00"],
-            ["Tuesday", "Closed"],
-            ["Wednesday", "09:00 – 21:00"],
-            ["Thursday", "Closed"],
-            ["Friday", "09:00 – 21:00"],
-            ["Saturday", "Closed"],
-            ["Sunday", "09:00 – 21:00"]
+            ["Monday", "9.00 AM - 9.00 PM"],
+            ["Tuesday", "6.00 PM – 9.00 PM"],
+            ["Wednesday", "9.00 AM - 9.00 PM"],
+            ["Thursday", "6.00 PM – 9.00 PM"],
+            ["Friday", "9.00 AM – 9.00 PM"],
+            ["Saturday", "6.00 PM - 9.00 PM"],
+            ["Sunday", "6.00 PM – 9.00 PM"]
         ],
         si: [
-            ["සඳුදා", "09:00 – 21:00"],
-            ["අඟහරුවාදා", "වසන්"],
-            ["බදාදා", "09:00 – 21:00"],
-            ["බ්‍රහස්පතින්දා", "වසන්"],
-            ["සිකුරාදා", "09:00 – 21:00"],
-            ["සෙනසුරාදා", "වසන්"],
-            ["ඉරිදා", "09:00 – 21:00"]
+  ["සඳුදා", "උදෑසන 9.00 – රාත්‍රී 9.00"],
+  ["අඟහරුවාදා", "සවස 6.00 – රාත්‍රී 9.00"],
+  ["බදාදා", "උදෑසන 9.00 – රාත්‍රී 9.00"],
+  ["බ්‍රහස්පතින්දා", "සවස 6.00 – රාත්‍රී 9.00"],
+  ["සිකුරාදා", "උදෑසන 9.00 – රාත්‍රී 9.00"],
+  ["සෙනසුරාදා", "සවස 6.00 – රාත්‍රී 9.00"],
+  ["ඉරිදා", "සවස 6.00 – රාත්‍රී 9.00"]
         ],
     },
     clinic_note: {
@@ -144,7 +144,7 @@ Pasyala,
     mental_text: { en: "Psychological counseling and treatments for depression, anxiety, stress, and emotional trauma.", si: "මනෝවෛද්‍ය උපදේශනය සහ ආතතිය, කනගාටුව, මානසික පීඩනය, මානසික ස්ත්‍රීත්වය සඳහා ප්‍රතිකාර." },
 
     headache_title: { en: "Headaches", si: "ශීර්ෂ රෝග" },
-    headache_text: { en: "Control or cure all venereal diseases and migraines.", si: "සියලුම පීනස් රෝග හා ඉරුවාරදය පාලනය කිරීම හෝ සුව කිරීම." },
+    headache_text: { en: "Control or cure all sinus diseases and migraines.", si: "සියලුම පීනස් රෝග හා ඉරුවාරදය පාලනය කිරීම හෝ සුව කිරීම." },
 
     skin_title: { en: "Skin Diseases", si: "සමේ රෝග" },
     skin_text: { en: "Control or cure skin diseases such as eczema, rashes, scabies, and lichen.", si: "දද, කුෂ්ඨ, පොතුකබර, සුදු කබර ආදී චර්ම රෝග පාලනය කිරීම හෝ සුව කිරීම." },
@@ -202,6 +202,17 @@ Pasyala,
         en: "Our diagnostic process is thorough and traditional, incorporating current astrological charts (Thathkala Kendraya), visual examination (Dasaruwa), and the analysis of omens (Dutha Lakshana) to accurately identify your condition.",
         si: "අපගේ රෝග විනිශ්චය ක්‍රියාවලිය සවිස්තරාත්මක හා සාම්ප්‍රදායික වන අතර, ඔබේ තත්වය නිවැරදිව හඳුනා ගැනීම සඳහා තත්කාල කේන්ද්‍රයට අනුව, දසරුවෙන් සහ දුත ලක්ෂණ අනුව රෝග පරීක්ෂණය ඇතුළත් වේ."
     },
+    // --- WhatsApp button: pre-filled message ---
+    whatsapp_message: { en: "Hi, I have a question about your treatments", si: "ආයුබෝවන්, ඔබගේ ප්‍රතිකාර පිළිබඳව මට ප්‍රශ්නයක් තිබේ" },
+
+    // --- Social media section ---
+    social_title: { en: "From Our Facebook and YouTube", si: "අපගේ Facebook සහ YouTube පිටුවලින්" },
+    social_intro: { en: "Selected moments, updates, and healing journeys from Kirineliye Wedagedara", si: "කිරිනැළියේ වෙද ගෙදරින් තෝරාගත් අවස්ථා, පුවත් සහ සුවපත් වීමේ කතා" },
+    social_youtube_btn: { en: "Open our YouTube channel", si: "අපගේ YouTube නාලිකාව බලන්න" },
+    social_videos_title: { en: "Videos from Facebook", si: "Facebook වීඩියෝ" },
+    social_posts_title: { en: "Latest posts", si: "නවතම පළකිරීම්" },
+    social_facebook_btn: { en: "Visit our Facebook page", si: "අපගේ Facebook පිටුවට යන්න" },
+    social_open_fb: { en: "Open on Facebook", si: "Facebook හි බලන්න" },
 };
 
 function renderClinicHours(lang) {
@@ -210,9 +221,13 @@ function renderClinicHours(lang) {
 
     tbody.innerHTML = '';
     const hours = translations.clinic_hours[lang] || translations.clinic_hours.en;
-    hours.forEach(([day, time]) => {
+    // Highlight today at the clinic (the list starts on Monday)
+    const colomboDay = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Colombo' })).getDay();
+    const today = (colomboDay + 6) % 7;
+    hours.forEach(([day, time], index) => {
         const row = document.createElement('tr');
-        row.innerHTML = `<td class="py-1 pr-4 font-medium">${day}</td><td class="py-1">${time}</td>`;
+        row.innerHTML = `<td>${day}</td><td>${time}</td>`;
+        if (index === today) row.className = 'is-today';
         tbody.appendChild(row);
     });
 
@@ -225,6 +240,7 @@ function renderClinicHours(lang) {
 function setLanguage(lang) {
     // Store the selected language in localStorage
     localStorage.setItem('preferredLanguage', lang);
+    document.documentElement.lang = lang;
 
     document.querySelectorAll('.lang').forEach(element => {
         const key = element.dataset.key;
@@ -242,6 +258,13 @@ function setLanguage(lang) {
             }
         }
     });
+
+    // Pre-fill the WhatsApp message in the selected language
+    const whatsapp = document.querySelector('.whatsapp-float');
+    if (whatsapp) {
+        const message = translations.whatsapp_message[lang] || translations.whatsapp_message.en;
+        whatsapp.href = `${whatsapp.href.split('?')[0]}?text=${encodeURIComponent(message)}`;
+    }
 
     // Update active state of language buttons
     updateLanguageButtons(lang);
@@ -262,41 +285,9 @@ function getPreferredLanguage() {
 }
 
 function updateLanguageButtons(currentLang) {
-    // Desktop buttons
-    const desktopEn = document.getElementById('lang-en');
-    const desktopSi = document.getElementById('lang-si');
-    if (desktopEn) {
-        desktopEn.classList.toggle('bg-green-700', currentLang === 'en');
-        desktopEn.classList.toggle('text-white', currentLang === 'en');
-        desktopEn.classList.toggle('border-green-700', currentLang === 'en');
-        desktopEn.classList.toggle('border-gray-400', currentLang !== 'en');
-        desktopEn.classList.toggle('text-gray-700', currentLang !== 'en');
-    }
-    if (desktopSi) {
-        desktopSi.classList.toggle('bg-green-700', currentLang === 'si');
-        desktopSi.classList.toggle('text-white', currentLang === 'si');
-        desktopSi.classList.toggle('border-green-700', currentLang === 'si');
-        desktopSi.classList.toggle('border-gray-400', currentLang !== 'si');
-        desktopSi.classList.toggle('text-gray-700', currentLang !== 'si');
-    }
-
-    // Mobile buttons
-    const mobileEn = document.getElementById('lang-en-mobile');
-    const mobileSi = document.getElementById('lang-si-mobile');
-    if (mobileEn) {
-        mobileEn.classList.toggle('bg-green-700', currentLang === 'en');
-        mobileEn.classList.toggle('text-white', currentLang === 'en');
-        mobileEn.classList.toggle('border-green-700', currentLang === 'en');
-        mobileEn.classList.toggle('border-gray-400', currentLang !== 'en');
-        mobileEn.classList.toggle('text-gray-700', currentLang !== 'en');
-    }
-    if (mobileSi) {
-        mobileSi.classList.toggle('bg-green-700', currentLang === 'si');
-        mobileSi.classList.toggle('text-white', currentLang === 'si');
-        mobileSi.classList.toggle('border-green-700', currentLang === 'si');
-        mobileSi.classList.toggle('border-gray-400', currentLang !== 'si');
-        mobileSi.classList.toggle('text-gray-700', currentLang !== 'si');
-    }
+    ['en', 'si'].forEach((code) => {
+        document.getElementById(`lang-${code}`)?.setAttribute('aria-pressed', currentLang === code);
+    });
 }
 
 // Event listeners for language buttons and initial load
@@ -310,14 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
         setLanguage('en');
     });
     document.getElementById('lang-si')?.addEventListener('click', () => {
-        setLanguage('si');
-    });
-
-    // Mobile language buttons
-    document.getElementById('lang-en-mobile')?.addEventListener('click', () => {
-        setLanguage('en');
-    });
-    document.getElementById('lang-si-mobile')?.addEventListener('click', () => {
         setLanguage('si');
     });
 });
